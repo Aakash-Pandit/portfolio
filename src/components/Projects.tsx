@@ -3,7 +3,7 @@ import React from "react";
 
 const LINKS = {
   reetro: "https://github.com/Aakash-Pandit/reetro-application",
-  patientAI: "https://github.com/Aakash-Pandit/patient-appointment-using-AI",
+  clinicflow: "https://clinicflow-ai.duckdns.org",
   policyAI: "https://github.com/Aakash-Pandit/PolicyAgent",
   nutrilens: "https://github.com/Aakash-Pandit/nutrilens-api",
   book_recommendation: "https://github.com/Aakash-Pandit/book-recommendation",
@@ -13,18 +13,28 @@ const LINKS = {
   code_review_bot: "https://github.com/Aakash-Pandit/code-review-bot",
 };
 
-const projects = [
+type Project = {
+  title: string;
+  description: string;
+  link: string;
+  linkLabel?: string; // defaults to the GitHub label
+  note?: string;
+};
+
+const projects: Project[] = [
+  {
+    title: "ClinicFlow AI: Appointment Assistant",
+    description:
+      "A receptionist books, moves and cancels appointments by asking in plain English. A LangGraph agent with Gemini finds doctors and free times, and asks for confirmation before changing anything. Built with FastAPI, React, PostgreSQL, Redis and Celery, and deployed on Google Cloud with Docker, Terraform and GitHub Actions.",
+    link: LINKS.clinicflow,
+    linkLabel: "Try it live →",
+    note: "Sign in with Google to request access. I approve requests to protect the AI's usage limits.",
+  },
   {
     title: "Reetro Application",
     description:
       "Team retrospectives app to capture feedback, vote on themes, and track action items in real time using Golang, PostgreSQL and Redis. Dockerized and ready for deployment.",
     link: LINKS.reetro,
-  },
-  {
-    title: "AI Agent: Patient Appointment Booking System",
-    description:
-      "This project is a Python-based (FastAPI) patient appointment system that combines standard CRUD flows for doctors, patients, and appointments with an AI-driven Q&A assistant to help users understand and manage scheduling. It can be described as a lightweight AI agent (tool-calling) app.",
-    link: LINKS.patientAI,
   },
   {
     title: "Policy AI Agent",
@@ -72,9 +82,12 @@ export default function Projects() {
         {projects.map((project) => (
           <div key={project.title} className="table-row">
             <h3 className="table-row-title">{project.title}</h3>
-            <p className="table-row-desc">{project.description}</p>
+            <p className="table-row-desc">
+              {project.description}
+              {project.note && <em style={{ display: "block", marginTop: 8 }}>{project.note}</em>}
+            </p>
             <a href={project.link} className="table-row-link" target="_blank" rel="noopener noreferrer">
-              View on GitHub →
+              {project.linkLabel ?? "View on GitHub →"}
             </a>
           </div>
         ))}
